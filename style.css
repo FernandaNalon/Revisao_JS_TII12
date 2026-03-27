@@ -7,6 +7,9 @@
   box-sizing: border-box;
 }
 
+/* =========================
+   VARIÁVEIS
+========================= */
 :root {
   --bg: #0f172a;
   --surface: rgba(15, 23, 42, 0.72);
@@ -18,6 +21,17 @@
   --primary: #38bdf8;
   --primary-2: #0ea5e9;
   --shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+
+  /* Larguras do menu */
+  --sidebar-width: 300px;
+  --sidebar-collapsed-width: 92px;
+}
+
+/* =========================
+   BASE
+========================= */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -28,6 +42,11 @@ body {
     linear-gradient(135deg, #020617 0%, #0f172a 55%, #111827 100%);
   color: var(--text);
   min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body.no-scroll {
+  overflow: hidden;
 }
 
 img {
@@ -47,31 +66,81 @@ button {
 }
 
 /* =========================
+   OVERLAY
+========================= */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease;
+  z-index: 25;
+}
+
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================
    LAYOUT
 ========================= */
 .app {
   min-height: 100vh;
-  display: grid;
-  grid-template-columns: 280px 1fr;
 }
 
+/* =========================
+   SIDEBAR
+========================= */
 .sidebar {
+  width: var(--sidebar-width);
   background: rgba(2, 6, 23, 0.82);
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(14px);
   padding: 24px;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
   height: 100vh;
-  transition: transform 0.3s ease;
-  z-index: 20;
+  overflow-y: auto;
+  transition: width 0.3s ease, transform 0.3s ease;
+  z-index: 30;
+}
+
+/* Quando estiver recolhido no desktop */
+.sidebar.collapsed {
+  width: var(--sidebar-collapsed-width);
+}
+
+/* Conteúdo principal leva em conta a largura do menu */
+.content {
+  margin-left: var(--sidebar-width);
+  padding: 28px;
+  transition: margin-left 0.3s ease;
+}
+
+/* Quando o menu estiver recolhido, o conteúdo acompanha */
+.content.expanded {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+/* =========================
+   TOPO DO MENU
+========================= */
+.sidebar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 28px;
+  min-width: 0;
 }
 
 .brand-badge {
@@ -83,6 +152,7 @@ button {
   place-items: center;
   color: #082f49;
   font-weight: bold;
+  flex-shrink: 0;
 }
 
 .brand-text h1 {
@@ -95,6 +165,55 @@ button {
   font-size: 0.9rem;
 }
 
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.mobile-close-btn {
+  display: none;
+}
+
+/* =========================
+   NAVEGAÇÃO
+========================= */
+.sidebar-nav {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  transition: 0.25s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.18);
+}
+
+/* =========================
+   CONTEÚDO DO MENU
+========================= */
 .sidebar-section {
   margin-bottom: 28px;
 }
@@ -135,12 +254,29 @@ button {
   line-height: 1.4;
 }
 
-.content {
-  padding: 28px;
+/* Quando o menu estiver recolhido no desktop,
+   escondemos os textos para um visual mais limpo */
+.sidebar.collapsed .brand-text,
+.sidebar.collapsed .sidebar-nav,
+.sidebar.collapsed .sidebar-section,
+.sidebar.collapsed .tip-box {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-top {
+  justify-content: center;
+}
+
+.sidebar.collapsed .brand {
+  justify-content: center;
+}
+
+.sidebar.collapsed .icon-btn {
+  display: none;
 }
 
 /* =========================
-   TOPO
+   TOPO DA PÁGINA
 ========================= */
 .topbar {
   display: flex;
@@ -149,6 +285,12 @@ button {
   align-items: center;
   margin-bottom: 28px;
   flex-wrap: wrap;
+}
+
+.topbar-title-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
 }
 
 .topbar-left h2 {
@@ -166,6 +308,9 @@ button {
   flex-wrap: wrap;
 }
 
+/* =========================
+   BOTÕES
+========================= */
 .btn {
   padding: 12px 18px;
   border-radius: 14px;
@@ -191,10 +336,6 @@ button {
 
 .btn-secondary:hover {
   background: rgba(255, 255, 255, 0.12);
-}
-
-.menu-toggle {
-  display: none;
 }
 
 /* =========================
@@ -392,7 +533,7 @@ button {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  z-index: 30;
+  z-index: 40;
 }
 
 .modal.show {
@@ -407,6 +548,18 @@ button {
   border-radius: 24px;
   box-shadow: var(--shadow);
   overflow: hidden;
+  animation: modalEntry 0.25s ease;
+}
+
+@keyframes modalEntry {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .modal-header {
@@ -450,29 +603,50 @@ button {
    RESPONSIVIDADE
 ========================= */
 @media (max-width: 980px) {
-  .app {
-    grid-template-columns: 1fr;
+  .sidebar {
+    width: 300px;
+    transform: translateX(-100%);
   }
 
-  .sidebar {
-    position: fixed;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 280px;
-    transform: translateX(-100%);
+  /* Mesmo que exista a classe collapsed,
+     no mobile o menu deve continuar com largura normal */
+  .sidebar.collapsed {
+    width: 300px;
   }
 
   .sidebar.open {
     transform: translateX(0);
   }
 
-  .menu-toggle {
+  /* No mobile, não faz sentido esconder conteúdo interno
+     por causa do estado collapsed */
+  .sidebar.collapsed .brand-text,
+  .sidebar.collapsed .sidebar-nav,
+  .sidebar.collapsed .sidebar-section,
+  .sidebar.collapsed .tip-box {
+    display: block;
+  }
+
+  .sidebar.collapsed .sidebar-top {
+    justify-content: space-between;
+  }
+
+  .sidebar.collapsed .brand {
+    justify-content: flex-start;
+  }
+
+  .sidebar.collapsed .icon-btn {
     display: inline-flex;
   }
 
-  .content {
+  .content,
+  .content.expanded {
+    margin-left: 0;
     padding: 18px;
+  }
+
+  .mobile-close-btn {
+    display: inline-flex;
   }
 
   .hero-grid {
@@ -500,5 +674,9 @@ button {
   .panel,
   .hero {
     border-radius: 22px;
+  }
+
+  .topbar-title-line {
+    align-items: flex-start;
   }
 }
