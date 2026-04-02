@@ -463,3 +463,25 @@ document.addEventListener("keydown", function (event) {
 // ======================================================
 
 renderSlide();
+
+// ======================================================
+// PARTE 11 - PERGUNTAS FREQUENTES (ACORDEÃO)
+// ======================================================
+// Adiciona a funcionalidade de abrir e fechar as
+// perguntas frequentes através do toggle de classes.
+// ======================================================
+
+const faqItems = document.querySelectorAll(".faq-item");
+
+faqItems.forEach(function (item) {
+  const questionBtn = item.querySelector(".faq-question");
+
+  questionBtn.addEventListener("click", function () {
+    // Opcional: Se quiser que as outras perguntas se fechem ao abrir uma,
+    // descomente a linha abaixo:
+    // faqItems.forEach(i => { if (i !== item) i.classList.remove("active"); });
+
+    // Alterna a classe "active" no item atual para abrir/fechar a resposta
+    item.classList.toggle("active");
+  });
+});

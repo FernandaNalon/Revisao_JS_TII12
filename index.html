@@ -34,6 +34,8 @@
       <nav class="sidebar-nav">
         <a href="#heroSection" class="nav-link active">Início</a>
         <a href="#cardsSection" class="nav-link">Conteúdos</a>
+        <!-- adicionar a ancora do faq -->
+        <a href="#faqSection" class="nav-link">FAQ</a>
       </nav>
 
       <div class="sidebar-section">
@@ -201,6 +203,48 @@
           Nenhum card foi encontrado para essa busca.
         </div>
       </section>
+
+      <!-- PERGUNTAS FREQUENTES -->
+      <section class="panel faq-section" id="faqSection">
+        <div class="panel-header">
+          <div>
+            <h3>Perguntas Frequentes</h3>
+            <p>Clique nas perguntas para ver as respostas.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">
+              O que é manipulação de DOM?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>É a forma como o JavaScript interage com o HTML, permitindo alterar textos, estilos, adicionar ou remover elementos da página dinamicamente.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Como funcionam os eventos?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Eventos são ações do usuário (como cliques, digitação ou rolagem). Usamos métodos como <code>addEventListener</code> para "ouvir" e reagir a essas ações.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Para que serve o let e const?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>São formas de declarar variáveis no JavaScript moderno. O <code>let</code> permite reatribuir valores, enquanto o <code>const</code> cria uma variável com valor constante que não pode ser reatribuída.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -221,7 +265,6 @@
       </div>
     </div>
   </div>
-
   <script src="script.js"></script>
 </body>
 </html>
